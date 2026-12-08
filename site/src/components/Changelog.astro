@@ -1,0 +1,24 @@
+---
+import { marked } from 'marked';
+import { type Release, formatDate } from '../lib/release';
+interface Props { release: Release }
+const { release } = Astro.props;
+// Release notes come from GitHub at build time. Every heading in them becomes an h3 under this section's h2.
+const html = await marked.parse(release.body.replace(/^#{1,6} /gm, '### '), { gfm: true });
+---
+<section aria-labelledby="changes-h">
+  <div class="panel">
+    <h2 class="tab" id="changes-h">What's new</h2>
+    <p class="meta"><strong>{release.name}</strong> <span class="dim">({formatDate(release.publishedAt)})</span></p>
+    <div class="notes" set:html={html} />
+    <p><a href={release.htmlUrl}>Read these notes on GitHub</a> or see <a href="https://github.com/iyanfdezz/drizzy-quest/releases">every release</a>.</p>
+  </div>
+</section>
+
+<style>
+  .meta { font-size: 1.125rem; }
+  .notes :global(h3) { font-size: 1.125rem; margin: 24px 0 8px; }
+  .notes :global(ul) { margin: 0 0 16px; }
+  .notes :global(li) { margin-bottom: 4px; max-width: var(--measure); }
+  .notes :global(em) { color: var(--dim); }
+</style>
