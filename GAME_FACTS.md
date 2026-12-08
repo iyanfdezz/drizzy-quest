@@ -12,7 +12,7 @@ with `game/`, `docs/`, `tools/` or a root doc name are in the private source rep
 | Title | Drizzy Quest: The 6 God Chronicles | `game/project.godot` (`config/name`) |
 | Short title | Drizzy Quest | `game/assets/ui/logo.png` wordmark, `build/promo/CAPTIONS.md` |
 | Genre | Top-down, 16-bit-style narrative RPG with rhythm and music minigames | `GAME_DESIGN_DOCUMENT.md` §1, §4.8 |
-| Version | 0.1.0 | `game/project.godot` (`config/version`) |
+| Version | 0.1.1 | `game/project.godot` (`config/version`) |
 | Engine | Godot 4.7.2 (standard, GDScript, GL Compatibility renderer) | `game/project.godot` (`config/features`), `README.md` |
 | Native resolution | 320×180, integer-scaled (default window 1280×720) | `game/project.godot` `[display]` |
 | Tiles / characters / portraits | 16×16 tiles, 16×24 character cells, 48×48 portraits | `ART_BIBLE.md` §1 |
