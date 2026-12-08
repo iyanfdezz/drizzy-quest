@@ -67,8 +67,8 @@ export async function initHero(root: HTMLElement) {
     const neon = Math.floor(ticks / 30) % 2 ? w1 : w0;   // neon signs blink every 0.5 s
     tiled(neon, scroll, streetTop);
 
-    // player: feet on the sidewalk (row 5), 30 % in from the left
-    const px = Math.floor(W * 0.3);
+    // player: feet on the sidewalk (row 5), centred under the logo, clear of the dialogue-box tab
+    const px = Math.floor(W / 2) - CELL_W / 2;
     const ground = H - 18;
     const lift = Math.round(y);
     // shadow on the ground, shrinks while he's in the air

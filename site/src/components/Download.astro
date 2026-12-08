@@ -56,8 +56,9 @@ const REQUIREMENTS: Record<Platform, string[]> = {
         </div>
 
         <div class="build__side">
-          <h3>Minimum requirements</h3>
+          <h3>Minimum requirements (estimated)</h3>
           <ul>{REQUIREMENTS[a.platform].map((r) => <li>{r}</li>)}</ul>
+          <p class="small dim">Based on what the Godot engine needs. If it runs on less, tell me.</p>
 
           <h3>Installing</h3>
           {a.platform === 'windows' && (
@@ -134,7 +135,7 @@ const REQUIREMENTS: Record<Platform, string[]> = {
   .sum__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
   .sum__hash {
     flex: 1 1 20ch; min-width: 0; overflow-wrap: anywhere;
-    background: var(--outline); padding: 10px 12px; font-size: 0.875rem; line-height: 1.5;
+    background: var(--outline); padding: 10px 12px; font-size: 0.9375rem; line-height: 1.5;
   }
   .sum__copy { min-width: 11ch; }
   .older { margin: 24px 0 0; }

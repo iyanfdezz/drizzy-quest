@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+interface Props { title: string; description: string; path: string; updated: string }
+const { title, description, path, updated } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`${title} | Drizzy Quest`} description={description} path={path}>
+  <main id="main" class="wrap legal">
+    <p class="back"><a href={base}>Back to Drizzy Quest</a></p>
+    <div class="panel">
+      <h1>{title}</h1>
+      <p class="dim small">Last updated {updated}. Draft, to be reviewed by a lawyer. This page isn't legal advice.</p>
+      <slot />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal { padding-top: 32px; }
+  .back a { display: inline-flex; align-items: center; min-height: 44px; font: 18px/1 var(--pixel); }
+  .legal h1 { font: 27px/1.2 var(--pixel); color: var(--cream); margin-bottom: 8px; font-weight: 400; }
+  .legal :global(h2) { font-size: 1.3125rem; margin: 32px 0 8px; }
+  .legal :global(li) { max-width: var(--measure); margin-bottom: 6px; }
+</style>

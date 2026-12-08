@@ -22,7 +22,7 @@ D = REPO / "game/data"
 
 CELL_W, CELL_H = 16, 24
 SHADOW_ALPHA = 200          # baked drop-shadow pixels are ~45 % alpha; anything below this is shadow
-SILHOUETTE = (62, 58, 102, 255)   # locked-slot grey-violet, readable on Panel Ink
+SILHOUETTE = (114, 108, 158, 255)  # #726c9e: 3.2:1 on the slot, 3.8:1 on Panel Ink
 
 
 def save(im: Image.Image, name: str, webp=True) -> None:

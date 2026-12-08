@@ -96,7 +96,8 @@ const assetData = release.assets.map((a) => ({
     position: absolute; left: 50%; top: calc(var(--scale, 2) * 6px);
     transform: translateX(-50%);
   }
-  .hero__title img { width: 216px; height: 71px; }
+  .hero__title { width: max-content; margin: 0; }
+  .hero__title img { width: 216px; height: 71px; max-width: none; }
   @media (min-width: 560px) { .hero__title img { width: 432px; height: 142px; } }
   .hero__hint, .hero__pause {
     position: absolute; top: 16px;

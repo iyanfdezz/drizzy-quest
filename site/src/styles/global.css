@@ -86,7 +86,7 @@ body {
 img, svg, video, canvas { display: block; max-width: 100%; }
 .px { image-rendering: pixelated; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
-a:hover { color: var(--gold); }
+@media (hover: hover) and (pointer: fine) { a:hover { color: var(--gold); } }
 p { margin: 0 0 1em; max-width: var(--measure); }
 h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
 h3 { font-size: 1.3125rem; }
@@ -163,7 +163,7 @@ section > .panel { margin-top: 56px; }
   text-decoration: none; border: 0; cursor: pointer;
   box-shadow: 0 0 0 var(--px) var(--outline), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 rgb(0 0 0 / 0.25);
 }
-.btn:hover { color: var(--fg); }
+.btn:hover, .btn:focus-visible { color: var(--fg); }
 .btn:active { box-shadow: 0 0 0 var(--px) var(--outline), inset var(--px) var(--px) 0 rgb(0 0 0 / 0.25); }
 .btn--primary { --bg: var(--gold); }
 /* the menu cursor: appears on hover/focus, like the pause menu */
@@ -173,7 +173,8 @@ section > .panel { margin-top: 56px; }
   width: 0; overflow: hidden; margin-right: -12px;
   transition: none;
 }
-.btn:hover::before, .btn:focus-visible::before { width: 0.6em; margin-right: 0; }
+.btn:focus-visible::before { width: 0.6em; margin-right: 0; }
+@media (hover: hover) and (pointer: fine) { .btn:hover::before { width: 0.6em; margin-right: 0; } }
 @media (min-width: 720px) {
   .btn--big { font-size: 27px; min-height: 64px; padding: 16px 28px 12px; }
   .btn--big::before { font-size: 27px; }
