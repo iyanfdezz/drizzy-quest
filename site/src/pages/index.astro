@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Gameplay from '../components/Gameplay.astro';
 import Eras from '../components/Eras.astro';
 import Wardrobe from '../components/Wardrobe.astro';
 import Download from '../components/Download.astro';
@@ -45,6 +46,7 @@ const jsonLd = {
 <Base title="Drizzy Quest: a free pixel RPG through Drake's career (fan game)" description={description} jsonLd={jsonLd} boot>
   <Hero release={release} pitch={pitch} />
   <main id="main" class="wrap">
+    <Gameplay />
     <Eras />
     <Wardrobe />
     <Download release={release} />

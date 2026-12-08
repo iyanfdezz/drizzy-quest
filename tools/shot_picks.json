@@ -1,0 +1,8 @@
+[
+  { "id": "weston", "file": "shots/08_map_weston.png", "alt": "Weston Road in Chapter 1: rainy brick shopfronts, a sneaker store and a mission tracker reading 'Find the Basement Studio on Weston Road'.", "caption": "Weston Road, Chapter 1. Every map is hand-built, with a secret somewhere." },
+  { "id": "court", "file": "shots/15_dialogue_choice.png", "alt": "A dialogue box on the basketball court: Tyrese, a local kid, challenges the player to a freestyle.", "caption": "Talk to everyone. Some conversations turn into freestyle battles." },
+  { "id": "studio", "file": "shots/23_rhythm_game.png", "alt": "The Studio Session rhythm game: arrow notes falling in four lanes beside the vocal booth, with producer 40 cheering in a portrait.", "caption": "Studio Session: record in time with the beat, four lanes, graded S to D." },
+  { "id": "wardrobe", "file": "shots/19_menu_wardrobe.png", "alt": "The in-game Wardrobe menu: a grid of 33 outfit slots, three unlocked and the rest shown as locked silhouettes.", "caption": "The Wardrobe fills up era by era." },
+  { "id": "feed", "file": "shots/33_social_feed_top.png", "alt": "A fictional 2009 music blog called The Tape Deck with a post about a free mixtape and a comment section.", "caption": "Read what the internet thinks of your tape. It has opinions." },
+  { "id": "vegas", "file": "shots_ch8/07_map_vegas_strip.png", "alt": "Chapter 8: a neon Las Vegas strip at night with yellow taxis and crowds outside an awards venue.", "caption": "Las Vegas, Chapter 8: awards night on the Strip." }
+]
