@@ -1,0 +1,59 @@
+---
+import { DISCLAIMER } from '../lib/legal';
+const issues = 'https://github.com/iyanfdezz/drizzy-quest/issues';
+---
+<section aria-labelledby="faq-h">
+  <div class="panel">
+    <h2 class="tab" id="faq-h">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. No price, no ads, no in-game purchases, no account. It's a non-commercial fan project.</p>
+      </details>
+      <details>
+        <summary>Is this official?</summary>
+        <p>No. {DISCLAIMER}</p>
+        <p>All the art, music, writing and code are original and made for this game. Story scenes are fiction. Real facts appear only on in-game Archive Cards, and each card names its public source.</p>
+      </details>
+      <details>
+        <summary>Is the download safe?</summary>
+        <p>The zip comes straight from this project's GitHub release, and its SHA-256 checksum is listed above so you can check the file you got is the one that was published. The game is built with the Godot engine.</p>
+        <p>Windows SmartScreen will still warn you the first time, because the exe isn't code-signed (signing certificates cost money and this is a free fan project). Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      </details>
+      <details>
+        <summary>Where are my save files?</summary>
+        <p>In <code>%APPDATA%\Godot\app_userdata\Drizzy Quest- The 6 God Chronicles\saves</code>. Paste that into the File Explorer address bar to open it. There are 3 manual slots plus an autosave, and they carry over when you update the game.</p>
+      </details>
+      <details>
+        <summary>Can I play with a controller?</summary>
+        <p>Yes. Any Xbox-style (XInput) controller works, wired or wireless. The <a href="#controls-h">controls table</a> has the full mapping.</p>
+      </details>
+      <details>
+        <summary>Is there a Mac, Linux or phone version?</summary>
+        <p>Not yet. It's Windows only for now. If that changes, the new builds will show up in the download section automatically.</p>
+      </details>
+      <details>
+        <summary>How do I report a bug?</summary>
+        <p><a href={`${issues}/new`}>Open an issue on GitHub</a>. Say which chapter you were in, what you did just before, and what you expected. A screenshot helps a lot. You can see <a href={issues}>known issues</a> there too.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { display: grid; gap: 0; margin-top: 8px; }
+  details { border-top: var(--px) solid var(--bevel); }
+  details:last-child { border-bottom: var(--px) solid var(--bevel); }
+  summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 56px; padding: 12px 0;
+    font-weight: 700; font-size: 1.125rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  /* the menu cursor: ► closed, ▼ open (both from the game font) */
+  summary::before { content: '\25BA'; font: 18px/1 var(--pixel); color: var(--gold); width: 12px; flex: none; }
+  details[open] summary::before { content: '\25BC'; }
+  details p { margin: 0 0 16px 24px; }
+  details code { overflow-wrap: anywhere; }
+</style>
