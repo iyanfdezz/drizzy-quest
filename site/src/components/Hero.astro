@@ -110,6 +110,8 @@ const assetData = release.assets.map((a) => ({
     background: var(--ink); border: var(--px) solid var(--cream); cursor: pointer;
   }
   @media (max-width: 559px) { .hero__hint { display: none; } }
+  /* below ~605 px a top-right Pause collides with the logo, so it sits on the sidewalk instead */
+  @media (max-width: 639px) { .hero__pause { top: auto; bottom: 12px; right: 12px; } }
   @media (prefers-reduced-motion: reduce) {
     .hero__pause { display: none; }
     .hero__hint { display: none; }
