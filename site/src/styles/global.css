@@ -208,3 +208,7 @@ html.booting .boot {
   font: 18px/1 var(--pixel); color: var(--dim); z-index: 1;
 }
 .boot.opening .boot__text, .boot.opening .boot__hint { visibility: hidden; }
+
+/* Controls + FAQ side by side on wide screens */
+.pair { display: grid; gap: 0 32px; }
+@media (min-width: 1100px) { .pair { grid-template-columns: 1fr 1fr; align-items: start; } }

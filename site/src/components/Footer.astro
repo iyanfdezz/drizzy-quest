@@ -1,0 +1,38 @@
+---
+import { DISCLAIMER } from '../lib/legal';
+const base = import.meta.env.BASE_URL;
+const repo = 'https://github.com/iyanfdezz/drizzy-quest';
+---
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__title">Drizzy Quest: The 6 God Chronicles</p>
+      <p>Made by <a href="https://iyanfdezz.github.io/">Iyán Fernández Riol</a>. Built with Godot 4.7. All pixel art, music and writing are original and made for this game.</p>
+      <p class="small">Page type: Six Sans (the game's own font) and Atkinson Hyperlegible Next by the Braille Institute (SIL Open Font License).</p>
+    </div>
+    <nav aria-label="Project links">
+      <ul class="foot__links">
+        <li><a href={`${repo}/releases`}>All releases</a></li>
+        <li><a href={`${repo}/issues`}>Report a bug</a></li>
+        <li><a href={repo}>Project on GitHub</a></li>
+        <li><a href={`${base}presskit/drizzy-quest-presskit.zip`} download>Press kit (zip)</a></li>
+        <li><a href="https://iyanfdezz.github.io/">Portfolio</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="foot__legal"><strong>{DISCLAIMER}</strong> Free and non-commercial. This site sets no cookies and runs no analytics.</p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--ink); border-top: var(--px) solid var(--cream); padding: 48px 0 32px; margin-top: 96px; }
+  .foot p { color: var(--white); }
+  .foot .small { color: var(--dim); }
+  .foot__grid { display: grid; gap: 32px; }
+  @media (min-width: 800px) { .foot__grid { grid-template-columns: 2fr 1fr; } }
+  .foot__title { font: 18px/1.2 var(--pixel); color: var(--cream) !important; }
+  .foot__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .foot__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot__legal { font-size: 0.9375rem; max-width: none; border-top: var(--px) solid var(--bevel); padding-top: 24px; margin-top: 16px; }
+</style>
