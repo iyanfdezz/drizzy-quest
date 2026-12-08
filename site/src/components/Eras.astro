@@ -1,0 +1,94 @@
+---
+import eras from '../data/eras.json';
+const base = import.meta.env.BASE_URL;
+---
+<section aria-labelledby="eras-h">
+  <div class="panel">
+    <h2 class="tab" id="eras-h">Twelve eras</h2>
+    <p class="lead">Each chapter is one stretch of the career, in order. His outfit, the city and the music change at every stop.</p>
+    <ol class="path">
+      {eras.map((e) => (
+        <li class="stop" data-secret={e.secret ? '' : undefined}>
+          <div class="stop__node">
+            <picture>
+              <source srcset={`${base}img/era-${String(e.n).padStart(2, '0')}.webp`} type="image/webp" />
+              <img class="px" src={`${base}img/era-${String(e.n).padStart(2, '0')}.png`} width="16" height="24" loading="lazy"
+                alt={e.secret ? 'A locked silhouette: the final outfit stays a secret' : `The player's outfit in chapter ${e.n}`} />
+            </picture>
+          </div>
+          <p class="stop__num">Ch. {e.n}</p>
+          <h3>{e.name}</h3>
+          <p class="stop__years dim">{e.years}</p>
+          <p class="stop__line">{e.line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path {
+    list-style: none; padding: 0; margin: 32px 0 0;
+    display: grid; gap: 40px 0;
+    --track: var(--cream);
+    --node: 72px;   /* 16x24 sprite at x3 */
+  }
+  .stop { position: relative; padding: 0 0 0 96px; min-height: var(--node); }
+  .stop h3 { font-size: 1.3125rem; }
+  .stop p { margin: 0; }
+  .stop__num { font: 18px/1 var(--pixel); color: var(--gold); margin-bottom: 6px !important; }
+  .stop__years { font-size: 0.9375rem; margin: 2px 0 8px !important; }
+  .stop__line { font-size: 1rem; }
+  .stop__node {
+    position: absolute; left: 0; top: 0;
+    width: 72px; height: var(--node);
+    display: grid; place-items: end center;
+  }
+  .stop__node img { width: 48px; height: 72px; position: relative; z-index: 1; }
+  /* the path: square 6px dashes, like the in-game map route */
+  .stop::before {
+    content: ''; position: absolute; z-index: 0;
+    left: 33px; top: calc(var(--node) / 2); width: 6px; height: calc(100% + 40px);
+    background: repeating-linear-gradient(180deg, var(--track) 0 6px, transparent 6px 12px);
+  }
+  .stop:last-child::before { display: none; }
+  .stop__node::after {
+    /* ground under the sprite: a 1-row shadow like the game's */
+    content: ''; position: absolute; bottom: -3px; left: 18px; width: 36px; height: 6px;
+    background: var(--outline);
+  }
+
+  @media (min-width: 900px) {
+    .path { grid-template-columns: repeat(4, 1fr); gap: 56px 0; }
+    .stop { padding: 0 24px 0 0; padding-top: calc(var(--node) + 20px); }
+    .stop__node { left: 0; width: 72px; }
+    /* horizontal track to the next stop in the row */
+    .stop::before {
+      left: 36px; top: calc(var(--node) / 2); height: 6px; width: 100%;
+      background: repeating-linear-gradient(90deg, var(--track) 0 6px, transparent 6px 12px);
+    }
+    /* row 2 runs right to left */
+    .stop:nth-child(5) { grid-area: 2 / 4; }
+    .stop:nth-child(6) { grid-area: 2 / 3; }
+    .stop:nth-child(7) { grid-area: 2 / 2; }
+    .stop:nth-child(8) { grid-area: 2 / 1; }
+    .stop:nth-child(n+5):nth-child(-n+8)::before { left: auto; right: calc(100% - 36px); }
+    /* turns go round the outside of the text: 4 -> 5 on the right edge, 8 -> 9 on the left edge */
+    .stop:nth-child(4)::before { width: calc(100% - 36px); }
+    .stop:nth-child(8)::before { left: -24px; right: auto; width: 60px; }
+    .stop:nth-child(4)::after, .stop:nth-child(8)::after,
+    .stop:nth-child(5)::after, .stop:nth-child(9)::after {
+      content: ''; position: absolute; top: calc(var(--node) / 2); height: 6px;
+      background: repeating-linear-gradient(90deg, var(--track) 0 6px, transparent 6px 12px);
+    }
+    .stop:nth-child(4)::after, .stop:nth-child(8)::after {
+      width: 6px; height: calc(100% + 56px);
+      background: repeating-linear-gradient(180deg, var(--track) 0 6px, transparent 6px 12px);
+    }
+    .stop:nth-child(4)::after { right: 0; }
+    .stop:nth-child(8)::after { left: -24px; }
+    .stop:nth-child(5)::after { left: 36px; right: 0; }
+    .stop:nth-child(9)::after { left: -24px; width: 60px; }
+  }
+  [data-secret] h3, [data-secret] .stop__line { color: var(--dim); }
+</style>

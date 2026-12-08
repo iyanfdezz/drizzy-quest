@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Eras from '../components/Eras.astro';
 import { getRelease, REPO } from '../lib/release';
 
 const release = await getRelease();
@@ -38,5 +39,6 @@ const jsonLd = {
 <Base title="Drizzy Quest: a free pixel RPG through Drake's career (fan game)" description={description} jsonLd={jsonLd} boot>
   <Hero release={release} pitch={pitch} />
   <main id="main" class="wrap">
+    <Eras />
   </main>
 </Base>
