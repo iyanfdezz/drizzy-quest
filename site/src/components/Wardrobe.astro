@@ -1,0 +1,100 @@
+---
+import wardrobe from '../data/wardrobe.json';
+const base = import.meta.env.BASE_URL;
+const img = (n: string) => ({ png: `${base}img/${n}.png`, webp: `${base}img/${n}.webp` });
+---
+<section aria-labelledby="wardrobe-h">
+  <div class="panel">
+    <h2 class="tab" id="wardrobe-h">Wardrobe</h2>
+    <p class="lead">
+      {wardrobe.total} outfits to unlock, each with its own sprite. Missions, side quests and story moments open
+      them up. Hover, focus or tap a locked slot to see what's inside.
+    </p>
+    <ul class="grid">
+      {wardrobe.items.map((it, i) => (
+        <li class="slot">
+          <button class="slot__btn" type="button" aria-expanded="false" aria-controls={`fit-${i}`}>
+            <span class="slot__art" aria-hidden="true">
+              <picture>
+                <source srcset={img(`fit-${it.id}-locked`).webp} type="image/webp" />
+                <img class="px slot__lock" src={img(`fit-${it.id}-locked`).png} width="16" height="24" alt="" loading="lazy" />
+              </picture>
+              <picture>
+                <source srcset={img(`fit-${it.id}`).webp} type="image/webp" />
+                <img class="px slot__fit" src={img(`fit-${it.id}`).png} width="16" height="24" alt="" loading="lazy" />
+              </picture>
+            </span>
+            <span class="sr-only">Show outfit {i + 1}</span>
+          </button>
+          <p class="slot__cap" id={`fit-${i}`}>
+            <span class="slot__name">{it.name}</span>
+            <span class="slot__how">{it.unlock}</span>
+          </p>
+        </li>
+      ))}
+      <li class="slot slot--final">
+        <span class="slot__btn" aria-hidden="true">
+          <span class="slot__art">
+            <picture>
+              <source srcset={img('fit-final-locked').webp} type="image/webp" />
+              <img class="px slot__lock" src={img('fit-final-locked').png} width="16" height="24" alt="" loading="lazy" />
+            </picture>
+          </span>
+        </span>
+        <p class="slot__cap is-shown">
+          <span class="slot__name">???</span>
+          <span class="slot__how">Finish the story to find out.</span>
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Tap (or Enter/Space) toggles a slot open; hover and focus reveal it too (CSS).
+  document.querySelectorAll<HTMLButtonElement>('.slot__btn[aria-expanded]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.sr-only')!.textContent = `${open ? 'Hide' : 'Show'} outfit`;
+    });
+  });
+</script>
+
+<style>
+  .grid {
+    list-style: none; padding: 0; margin: 32px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 12px;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+
+  /* inventory cell: square, 1 game-pixel cream border, like the in-game sneaker grid */
+  .slot__btn {
+    display: grid; place-items: center;
+    width: 100%; max-width: 144px; height: 128px;
+    background: var(--bevel); border: var(--px) solid var(--dim);
+    padding: 0; cursor: pointer; color: inherit;
+  }
+  .slot--final .slot__btn { cursor: default; border-style: dashed; }
+  .slot__art { position: relative; width: 64px; height: 96px; }
+  .slot__art img { position: absolute; inset: 0; width: 64px; height: 96px; }
+
+  /* reveal: the outfit wipes up over the silhouette in 6 hard steps; un-hover reverses from where it is */
+  .slot__fit { clip-path: inset(100% 0 0 0); transition: clip-path 150ms steps(6, end); }
+  .slot__btn:hover .slot__fit,
+  .slot__btn:focus-visible .slot__fit,
+  .slot__btn[aria-expanded='true'] .slot__fit { clip-path: inset(0 0 0 0); }
+  .slot__btn:hover, .slot__btn[aria-expanded='true'] { border-color: var(--cream); }
+
+  .slot__cap { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.35; visibility: hidden; }
+  .slot__name { display: block; font-weight: 700; color: var(--white); }
+  .slot__how { display: block; color: var(--dim); }
+  .slot:has(.slot__btn:hover) .slot__cap,
+  .slot:has(.slot__btn:focus-visible) .slot__cap,
+  .slot:has(.slot__btn[aria-expanded='true']) .slot__cap,
+  .slot__cap.is-shown { visibility: visible; }
+  .slot--final .slot__name { font: 18px/1.2 var(--pixel); color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { .slot__fit { transition: none; } }
+</style>
