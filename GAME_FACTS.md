@@ -124,7 +124,7 @@ has keys 1–12 (`game/autoload/profile.gd:67`). `README.md` lists only 7 and is
 | Ch10 "emoji cover" minigame, Ch11 fake-magazine scenes | in-game parodies of real covers/magazines | album-cover / magazine derivatives |
 
 The owl emblem in the logo is original pixel art (`ART_BIBLE.md` §8: "Original emblem art (pixel owl)"),
-not the OVO mark. It's on the site as the game's logo. Flagged for the author's judgement.
+not the OVO mark. It's on the site as the game's logo. The author reviewed it and approved this use (2026-12-08).
 
 ## TODO (could not be found or derived)
 
