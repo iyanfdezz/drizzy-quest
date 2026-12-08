@@ -34,7 +34,7 @@ const REQUIREMENTS: Record<Platform, string[]> = {
           <h3>{PLATFORM_LABEL[a.platform]}</h3>
           <a class="btn btn--primary" href={a.url}>Download for {PLATFORM_LABEL[a.platform]}</a>
           <dl class="facts">
-            <div><dt>File</dt><dd><code>{a.name}</code></dd></div>
+            <div class="facts__wide"><dt>File</dt><dd><code>{a.name}</code></dd></div>
             <div><dt>Size</dt><dd>{formatSize(a.size)}</dd></div>
             <div><dt>Version</dt><dd>{release.version}</dd></div>
             <div><dt>Released</dt><dd>{formatDate(release.publishedAt)}</dd></div>
@@ -129,6 +129,7 @@ const REQUIREMENTS: Record<Platform, string[]> = {
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0 0 24px; }
   .facts dt { font-size: 0.9375rem; color: var(--dim); }
   .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .facts__wide { grid-column: 1 / -1; }
   .sum__label { font-size: 0.9375rem; color: var(--dim); margin-bottom: 6px; }
   .sum__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
   .sum__hash {

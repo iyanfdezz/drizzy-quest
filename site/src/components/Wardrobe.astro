@@ -2,6 +2,10 @@
 import wardrobe from '../data/wardrobe.json';
 const base = import.meta.env.BASE_URL;
 const img = (n: string) => ({ png: `${base}img/${n}.png`, webp: `${base}img/${n}.webp` });
+const info = [
+  ...wardrobe.items.map((it) => ({ name: it.name, how: it.unlock, era: `Era ${it.era}, ${it.years.replace('-', ' to ')}` })),
+  { name: '???', how: 'Finish the story to find out.', era: 'The last era' },
+];
 ---
 <section aria-labelledby="wardrobe-h">
   <div class="panel">
@@ -10,91 +14,104 @@ const img = (n: string) => ({ png: `${base}img/${n}.png`, webp: `${base}img/${n}
       {wardrobe.total} outfits to unlock, each with its own sprite. Missions, side quests and story moments open
       them up. Hover, focus or tap a locked slot to see what's inside.
     </p>
-    <ul class="grid">
-      {wardrobe.items.map((it, i) => (
-        <li class="slot">
-          <button class="slot__btn" type="button" aria-expanded="false" aria-controls={`fit-${i}`}>
+    <div class="wardrobe">
+      <ul class="grid" aria-label="Outfits">
+        {wardrobe.items.map((it, i) => (
+          <li>
+            <button class="slot" type="button" aria-pressed="false" data-i={i} aria-describedby="fit-desc">
+              <span class="slot__art" aria-hidden="true">
+                <picture>
+                  <source srcset={img(`fit-${it.id}-locked`).webp} type="image/webp" />
+                  <img class="px" src={img(`fit-${it.id}-locked`).png} width="16" height="24" alt="" loading="lazy" />
+                </picture>
+                <picture>
+                  <source srcset={img(`fit-${it.id}`).webp} type="image/webp" />
+                  <img class="px slot__fit" src={img(`fit-${it.id}`).png} width="16" height="24" alt="" loading="lazy" />
+                </picture>
+              </span>
+              <span class="sr-only">Outfit {i + 1}</span>
+            </button>
+          </li>
+        ))}
+        <li>
+          <button class="slot slot--final" type="button" data-i={info.length - 1} aria-describedby="fit-desc">
             <span class="slot__art" aria-hidden="true">
               <picture>
-                <source srcset={img(`fit-${it.id}-locked`).webp} type="image/webp" />
-                <img class="px slot__lock" src={img(`fit-${it.id}-locked`).png} width="16" height="24" alt="" loading="lazy" />
-              </picture>
-              <picture>
-                <source srcset={img(`fit-${it.id}`).webp} type="image/webp" />
-                <img class="px slot__fit" src={img(`fit-${it.id}`).png} width="16" height="24" alt="" loading="lazy" />
+                <source srcset={img('fit-final-locked').webp} type="image/webp" />
+                <img class="px" src={img('fit-final-locked').png} width="16" height="24" alt="" loading="lazy" />
               </picture>
             </span>
-            <span class="sr-only">Show outfit {i + 1}</span>
+            <span class="sr-only">Final outfit, locked</span>
           </button>
-          <p class="slot__cap" id={`fit-${i}`}>
-            <span class="slot__name">{it.name}</span>
-            <span class="slot__how">{it.unlock}</span>
-          </p>
         </li>
-      ))}
-      <li class="slot slot--final">
-        <span class="slot__btn" aria-hidden="true">
-          <span class="slot__art">
-            <picture>
-              <source srcset={img('fit-final-locked').webp} type="image/webp" />
-              <img class="px slot__lock" src={img('fit-final-locked').png} width="16" height="24" alt="" loading="lazy" />
-            </picture>
-          </span>
-        </span>
-        <p class="slot__cap is-shown">
-          <span class="slot__name">???</span>
-          <span class="slot__how">Finish the story to find out.</span>
-        </p>
-      </li>
-    </ul>
+      </ul>
+      <!-- the in-game Wardrobe's description pane -->
+      <div class="desc" id="fit-desc" aria-live="polite">
+        <p class="desc__name">Pick a slot</p>
+        <p class="desc__how">Its name and how to unlock it show up here.</p>
+        <p class="desc__era dim"></p>
+      </div>
+    </div>
   </div>
 </section>
 
+<script type="application/json" id="fit-data" set:html={JSON.stringify(info)} />
+
 <script>
-  // Tap (or Enter/Space) toggles a slot open; hover and focus reveal it too (CSS).
-  document.querySelectorAll<HTMLButtonElement>('.slot__btn[aria-expanded]').forEach((b) => {
+  const info: { name: string; how: string; era: string }[] = JSON.parse(document.getElementById('fit-data')!.textContent!);
+  const desc = document.getElementById('fit-desc')!;
+  const [name, how, era] = desc.querySelectorAll('p');
+  const slots = [...document.querySelectorAll<HTMLButtonElement>('.slot')];
+  function describe(b: HTMLButtonElement) {
+    const d = info[Number(b.dataset.i)];
+    name.textContent = d.name;
+    how.textContent = d.how;
+    era.textContent = d.era;
+  }
+  for (const b of slots) {
+    b.addEventListener('pointerenter', () => describe(b));
+    b.addEventListener('focus', () => describe(b));
     b.addEventListener('click', () => {
-      const open = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', String(open));
-      b.querySelector('.sr-only')!.textContent = `${open ? 'Hide' : 'Show'} outfit`;
+      describe(b);
+      if (b.hasAttribute('aria-pressed')) {
+        // tap toggles the reveal (needed on touch, where there's no hover)
+        b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      }
     });
-  });
+  }
 </script>
 
 <style>
+  .wardrobe { display: grid; gap: 24px; margin-top: 32px; }
+  @media (min-width: 1000px) { .wardrobe { grid-template-columns: 1fr 280px; align-items: start; } }
   .grid {
-    list-style: none; padding: 0; margin: 32px 0 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 12px;
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px;
   }
-  @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(6, 1fr); } }
 
-  /* inventory cell: square, 1 game-pixel cream border, like the in-game sneaker grid */
-  .slot__btn {
+  /* inventory cell, like the in-game grid */
+  .slot {
     display: grid; place-items: center;
-    width: 100%; max-width: 144px; height: 128px;
+    width: 100%; height: 120px;
     background: var(--bevel); border: var(--px) solid var(--dim);
     padding: 0; cursor: pointer; color: inherit;
   }
-  .slot--final .slot__btn { cursor: default; border-style: dashed; }
+  .slot--final { border-style: dashed; }
   .slot__art { position: relative; width: 64px; height: 96px; }
   .slot__art img { position: absolute; inset: 0; width: 64px; height: 96px; }
 
   /* reveal: the outfit wipes up over the silhouette in 6 hard steps; un-hover reverses from where it is */
   .slot__fit { clip-path: inset(100% 0 0 0); transition: clip-path 150ms steps(6, end); }
-  .slot__btn:hover .slot__fit,
-  .slot__btn:focus-visible .slot__fit,
-  .slot__btn[aria-expanded='true'] .slot__fit { clip-path: inset(0 0 0 0); }
-  .slot__btn:hover, .slot__btn[aria-expanded='true'] { border-color: var(--cream); }
+  .slot:hover .slot__fit, .slot:focus-visible .slot__fit, .slot[aria-pressed='true'] .slot__fit { clip-path: inset(0 0 0 0); }
+  .slot:hover, .slot[aria-pressed='true'] { border-color: var(--cream); }
 
-  .slot__cap { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.35; visibility: hidden; }
-  .slot__name { display: block; font-weight: 700; color: var(--white); }
-  .slot__how { display: block; color: var(--dim); }
-  .slot:has(.slot__btn:hover) .slot__cap,
-  .slot:has(.slot__btn:focus-visible) .slot__cap,
-  .slot:has(.slot__btn[aria-expanded='true']) .slot__cap,
-  .slot__cap.is-shown { visibility: visible; }
-  .slot--final .slot__name { font: 18px/1.2 var(--pixel); color: var(--gold); }
+  .desc {
+    background: var(--outline); padding: 16px 20px; min-height: 132px;
+    border-left: var(--px) solid var(--cream);
+  }
+  .desc p { margin: 0; }
+  .desc__name { font: 18px/1.3 var(--pixel); color: var(--gold) !important; margin-bottom: 8px !important; }
+  .desc__era { font-size: 0.9375rem; margin-top: 6px !important; }
 
   @media (prefers-reduced-motion: reduce) { .slot__fit { transition: none; } }
 </style>

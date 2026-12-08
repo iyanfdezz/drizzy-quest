@@ -133,13 +133,16 @@ export async function initHero(root: HTMLElement) {
 
   // input: tap the scene, or any key that isn't aimed at a control
   root.querySelector('.hero__scene')!.addEventListener('pointerdown', (e) => {
-    if ((e as PointerEvent).button === 0) jump();
+    if ((e as PointerEvent).button !== 0) return;
+    if ((e.target as HTMLElement).closest('button, a')) return; // the Pause button has its own job
+    jump();
   });
   window.addEventListener('keydown', (e) => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.documentElement.classList.contains('booting')) return;
     const t = e.target as HTMLElement;
-    if (t.closest('input, textarea, select, dialog, [contenteditable]')) return;
+    // keys aimed at a control (Space on a button, typing in a field) keep their normal meaning
+    if (t.closest('input, textarea, select, dialog, button, a, summary, [contenteditable]')) return;
     if (['Tab', 'Shift', 'Enter', 'Escape'].includes(e.key)) return;
     if (root.getBoundingClientRect().bottom < 0) return; // only when the hero is on screen
     jump();

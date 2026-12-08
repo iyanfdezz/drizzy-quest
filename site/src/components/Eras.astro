@@ -52,11 +52,6 @@ const base = import.meta.env.BASE_URL;
     background: repeating-linear-gradient(180deg, var(--track) 0 6px, transparent 6px 12px);
   }
   .stop:last-child::before { display: none; }
-  .stop__node::after {
-    /* ground under the sprite: a 1-row shadow like the game's */
-    content: ''; position: absolute; bottom: -3px; left: 18px; width: 36px; height: 6px;
-    background: var(--outline);
-  }
 
   @media (min-width: 900px) {
     .path { grid-template-columns: repeat(4, 1fr); gap: 56px 0; }

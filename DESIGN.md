@@ -12,7 +12,7 @@ box) and its art. It copies no other game's UI.
 | Panel Ink | `#151226` | Panel and dialogue-box fill, footer ground, lightbox backdrop. |
 | Label Cream | `#efe4c8` | 1 px panel borders, key caps, the cartridge-label edge. |
 | Page White | `#f4f0ff` | Body text. Game text colour. |
-| Cursor Gold | `#ffcf4a` | The ► cursor, the focus ring, the primary button. Nothing else. |
+| Cursor Gold | `#ffcf4a` | The ► cursor, the focus ring, the primary button, chapter numbers. Nothing else. |
 | Dim Lilac | `#9a93b8` | Secondary text, on Panel Ink only (contrast is too low on Weston Night). |
 
 Sprites, tiles and screenshots bring their own colours. The UI never adds more.
@@ -21,7 +21,7 @@ Sprites, tiles and screenshots bring their own colours. The UI never adds more.
 
 | Face | Role | Sizes |
 |---|---|---|
-| **Six Sans**, the game's own 5×7 bitmap font, converted to WOFF2 (`tools/build_pixel_font.py`) | Section name tabs, button labels, key caps, chapter numbers, the boot screen. Short strings only, never a sentence of body copy. | Integer multiples of its 9 px em only: 18, 27, 36 px |
+| **Six Sans**, the game's own 5×7 bitmap font, converted to WOFF2 (`tools/build_pixel_font.py`) | Section name tabs (cream, not the game's gold, so gold stays for things you can press), button labels, key caps, chapter numbers, the boot screen. Short strings only, never a sentence of body copy. | Integer multiples of its 9 px em only: 18, 27, 36 px |
 | **Atkinson Hyperlegible Next** (OFL, self-hosted woff2, 400/700) | Everything else: pitch, era lines, FAQ, notes, changelog. Built for legibility, which suits a page full of 1 px decoration. | 15 / 18 / 21 / 27 px |
 
 Body scale (18 px base, ratio ~1.2): small 15, body 18, lead 21, h3 21 bold, display 27 (pitch on desktop).
@@ -126,4 +126,4 @@ The dialogue box sits under the strip, full width, and the download button fills
 | Pitch typed out by a typewriter effect in the dialogue box | Hides the 5-second message behind an animation, and the pitch would be in the pixel font. | The pitch is static body text in the dialogue box. The game motif lives in the frame and name tab, not in the text. |
 | "121 MB · Windows · v0.1.0" meta line under the button | "A · B · C" tell. | Size goes in the button label in parentheses. Version and date sit in a separate sentence: "Version 0.1.0, released 8 December 2026." |
 | Section fade-ins on scroll | Banned tell, and it competes with the single motion moment. | Nothing animates on scroll. The only motion outside the hero is user-triggered (reveal, lightbox, copy). |
-| Rounded corners + soft shadows on panels | Generic card look; the game's panels are square with a 1 px bevel. | Square corners. Depth is a 1 px Label Cream border, a 1 px inner highlight and a hard 4 px Panel Ink offset (one game-pixel step at ×4). No blur. |
+| Rounded corners + soft shadows on panels | Generic card look; the game's panels are square with a 1 px bevel. | Square corners. Depth is the game's own panel recipe: a 1 game-px outline ring, a Label Cream border and a 1 game-px inner highlight. No blur, no offset shadow. |

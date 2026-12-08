@@ -67,13 +67,12 @@ const KEY_NAMES: Record<string, string> = { '↑': 'Up arrow', '↓': 'Down arro
 
   @media (max-width: 639px) {
     .controls thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .controls tr { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; padding: 12px 0; }
-    .controls tbody th { grid-column: 1 / -1; padding: 0; }
-    .controls td { padding: 0; display: contents; }
-    .controls td::before { font-size: 0.875rem; color: var(--dim); align-self: center; }
+    .controls tr { display: block; padding: 12px 0; }
+    .controls tbody th { display: block; padding: 0 0 8px; }
+    .controls td { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 4px 0; }
+    .controls td::before { font-size: 0.875rem; color: var(--dim); width: 40px; }
     .controls td:nth-of-type(1)::before { content: 'Keys'; }
     .controls td:nth-of-type(2)::before { content: 'Pad'; }
-    .controls td > * { grid-column: 2; }
-    .or { display: none; }
+    .or { margin: 0 2px; }
   }
 </style>

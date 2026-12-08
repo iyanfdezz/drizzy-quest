@@ -21,6 +21,10 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   }
   await page.waitForTimeout(1300);
   await page.screenshot({ path: `${out}/${name}-fold.png` });
+  if (full) {
+    for (let y = 0; y < 20000; y += 600) { await page.evaluate((v) => scrollTo(0, v), y); await page.waitForTimeout(40); }
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+  }
   if (full) await page.screenshot({ path: `${out}/${name}-full.png`, fullPage: true });
   if (errors.length) console.log(name, 'ERRORS', errors);
   await ctx.close();
