@@ -1,0 +1,82 @@
+{
+ "total": 33,
+ "items": [
+  {
+   "id": "e1_hoodie",
+   "name": "Heather Hoodie",
+   "era": 1,
+   "years": "2008-09",
+   "unlock": "Your first fit. You start with it."
+  },
+  {
+   "id": "e1_varsity",
+   "name": "Hometown Varsity",
+   "era": 1,
+   "years": "2008-09",
+   "unlock": "Chapter 1 side mission: Court Rhymes"
+  },
+  {
+   "id": "e2_leather",
+   "name": "Thank-You Leather",
+   "era": 2,
+   "years": "2010-12",
+   "unlock": "Start of Chapter 3: Thank Me Later"
+  },
+  {
+   "id": "e2_suit",
+   "name": "Award Night Suit",
+   "era": 2,
+   "years": "2010-12",
+   "unlock": "Chapter 3 main mission: Thank Me Later"
+  },
+  {
+   "id": "e3_fur",
+   "name": "Gold-Zip Fur Bomber",
+   "era": 3,
+   "years": "2013",
+   "unlock": "Chapter 5 main mission: Nothing Was the Same"
+  },
+  {
+   "id": "e3_blizzard",
+   "name": "Blizzard Whites",
+   "era": 3,
+   "years": "2013",
+   "unlock": "Chapter 5 story: Nothing Was the Same"
+  },
+  {
+   "id": "e4_turtleneck",
+   "name": "Bling Turtleneck",
+   "era": 4,
+   "years": "2015",
+   "unlock": "Chapter 6 story: What a Time"
+  },
+  {
+   "id": "e4_whites",
+   "name": "Centre Court Whites",
+   "era": 4,
+   "years": "2015",
+   "unlock": "Chapter 6 side mission: Dance Crew"
+  },
+  {
+   "id": "e5_beanie",
+   "name": "Winter Olive Puffer",
+   "era": 5,
+   "years": "2016-17",
+   "unlock": "Chapter 7 side mission: Warm Hands"
+  },
+  {
+   "id": "e6_throwback",
+   "name": "Throwback Purple",
+   "era": 6,
+   "years": "2018-19",
+   "unlock": "Chapter 9 story: Scorpion"
+  },
+  {
+   "id": "e7_heart",
+   "name": "Lover Boy Varsity",
+   "era": 7,
+   "years": "2020-21",
+   "unlock": "Chapter 10 story: Certified Lover Boy"
+  }
+ ]
+}

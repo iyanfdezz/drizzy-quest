@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iyanfdezz.github.io/drizzy-quest/sitemap-index.xml

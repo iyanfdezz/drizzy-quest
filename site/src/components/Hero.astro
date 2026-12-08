@@ -1,0 +1,127 @@
+---
+import { type Release, PLATFORM_LABEL, formatSize } from '../lib/release';
+interface Props { release: Release; pitch: string }
+const { release, pitch } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const primary = release.assets.find((a) => a.platform === 'windows') ?? release.assets[0];
+const assetData = release.assets.map((a) => ({
+  platform: a.platform,
+  label: PLATFORM_LABEL[a.platform],
+  size: formatSize(a.size),
+  url: a.url,
+}));
+---
+<div class="boot" aria-hidden="true">
+  <div class="boot__cols">{Array.from({ length: 12 }, () => <span />)}</div>
+  <p class="boot__text">PRESS START</p>
+  <p class="boot__hint">Any key skips</p>
+</div>
+
+<header class="hero" data-base={base}>
+  <div class="hero__scene">
+    <canvas class="px" role="img" width="320" height="200"
+      aria-label="Pixel-art Weston Road at night, Toronto 2008: the player walks past a row of shops and lamp posts in a grey hoodie, with the city skyline behind."></canvas>
+    <h1 class="hero__title">
+      <picture>
+        <source srcset={`${base}img/logo.webp`} type="image/webp" />
+        <img class="px" src={`${base}img/logo.png`} width="216" height="71"
+          alt="Drizzy Quest: The 6 God Chronicles" fetchpriority="high" />
+      </picture>
+    </h1>
+    <p class="hero__hint" aria-hidden="true">Tap or press a key to jump</p>
+    <button class="hero__pause" type="button" data-pause aria-pressed="false" aria-label="Pause the street animation">Pause</button>
+  </div>
+
+  <div class="wrap">
+    <div class="hero__box panel">
+      <p class="tab" aria-hidden="true">Weston Road, 2008</p>
+      <p class="hero__pitch">{pitch}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--big" data-dl href={primary.url}>
+          <span data-dl-label>Download for {PLATFORM_LABEL[primary.platform]} ({formatSize(primary.size)})</span>
+        </a>
+        <a class="linkish" href="#download">Other platforms</a>
+      </div>
+      <p class="hero__note small dim" data-dl-note>
+        Free. Version {release.version}, unofficial fan game.
+      </p>
+    </div>
+  </div>
+</header>
+
+<script type="application/json" id="dl-assets" set:html={JSON.stringify(assetData)} />
+
+<script>
+  import { initHero, initBoot } from '../scripts/hero';
+  import { detectPlatform } from '../scripts/platform';
+
+  initBoot();
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero) initHero(hero).catch(() => hero.classList.add('is-static'));
+
+  // Point the main button at the visitor's OS when there's a build for it; say so when there isn't.
+  const assets = JSON.parse(document.getElementById('dl-assets')!.textContent!) as
+    { platform: string; label: string; size: string; url: string }[];
+  const os = detectPlatform();
+  const btn = document.querySelector<HTMLAnchorElement>('[data-dl]');
+  const label = document.querySelector<HTMLElement>('[data-dl-label]');
+  const note = document.querySelector<HTMLElement>('[data-dl-note]');
+  const match = assets.find((a) => a.platform === os.platform);
+  if (btn && label && match) {
+    btn.href = match.url;
+    label.textContent = `Download for ${match.label} (${match.size})`;
+  } else if (note && os.name) {
+    note.textContent = os.mobile
+      ? `Drizzy Quest runs on Windows PCs. Open this page on your computer to play.`
+      : `No ${os.name} build yet. This one's for Windows.`;
+  }
+</script>
+
+<style>
+  .hero { position: relative; padding-bottom: calc(var(--step) * 4); }
+  .hero__scene {
+    position: relative;
+    overflow: hidden;
+    background: var(--night);
+    /* reserve the canvas height before JS runs (scale 2 on phones, 3 on desktop) */
+    height: 400px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  @media (min-width: 900px) and (min-height: 860px) { .hero__scene { height: 600px; } }
+  @media (min-width: 1200px) and (min-height: 1060px) { .hero__scene { height: 800px; } }
+  :global(.hero.is-live) .hero__scene { height: auto; }
+  .hero__scene canvas { max-width: none; }
+  .hero__title {
+    position: absolute; left: 50%; top: calc(var(--scale, 2) * 6px);
+    transform: translateX(-50%);
+  }
+  .hero__title img { width: 216px; height: 71px; }
+  @media (min-width: 560px) { .hero__title img { width: 432px; height: 142px; } }
+  .hero__hint, .hero__pause {
+    position: absolute; top: 16px;
+    font: 18px/1 var(--pixel); color: var(--cream);
+    margin: 0;
+  }
+  .hero__hint { left: 16px; text-shadow: 2px 2px 0 var(--outline); }
+  .hero__pause {
+    right: 16px; min-height: 44px; min-width: 64px; padding: 12px 12px 9px;
+    background: var(--ink); border: var(--px) solid var(--cream); cursor: pointer;
+  }
+  @media (max-width: 559px) { .hero__hint { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pause { display: none; }
+    .hero__hint { display: none; }
+  }
+
+  .hero__box { margin-top: 56px; z-index: 2; }
+  @media (min-width: 720px) { .hero__box { margin-top: calc(var(--scale, 2) * -16px); } }
+  .hero__box :global(.tab) { font-size: 18px; }
+  .hero__pitch {
+    font-size: 1.3125rem; line-height: 1.4; margin-bottom: 24px; max-width: 40ch;
+  }
+  @media (min-width: 720px) { .hero__pitch { font-size: 1.6875rem; } }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  @media (max-width: 559px) { .hero__actions .btn { width: 100%; } }
+  .hero__note { margin: 16px 0 0; }
+</style>

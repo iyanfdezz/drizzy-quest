@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { getRelease, REPO } from '../lib/release';
+
+const release = await getRelease();
+const pitch =
+  "Play Drake's career as a pixel RPG: twelve chapters, from a rainy Toronto basement in 2008 to the Iceman era.";
+const description =
+  "Drizzy Quest is a free, unofficial fan-made pixel RPG. Play twelve chapters of Drake's career, unlock era outfits and play the music minigames. Windows download.";
+const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const win = release.assets.find((a) => a.platform === 'windows');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Drizzy Quest: The 6 God Chronicles',
+  alternateName: 'Drizzy Quest',
+  description,
+  url: site,
+  image: new URL('og.png', site).href,
+  genre: ['Role-playing game', 'Rhythm game'],
+  gamePlatform: 'PC',
+  operatingSystem: 'Windows 10, Windows 11',
+  applicationCategory: 'GameApplication',
+  playMode: 'SinglePlayer',
+  numberOfPlayers: { '@type': 'QuantitativeValue', value: 1 },
+  softwareVersion: release.version,
+  datePublished: release.publishedAt.slice(0, 10),
+  gameEngine: 'Godot 4.7',
+  author: { '@type': 'Person', name: 'Iyán Fernández Riol', url: 'https://iyanfdezz.github.io/' },
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: site },
+  ...(win ? { downloadUrl: win.url, fileSize: `${Math.round(win.size / 1048576)} MB` } : {}),
+  sameAs: [`https://github.com/${REPO}`],
+};
+---
+<Base title="Drizzy Quest: a free pixel RPG through Drake's career (fan game)" description={description} jsonLd={jsonLd} boot>
+  <Hero release={release} pitch={pitch} />
+  <main id="main" class="wrap">
+  </main>
+</Base>

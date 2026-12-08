@@ -1,0 +1,16 @@
+{
+  "tag": "v0.1.0",
+  "version": "0.1.0",
+  "name": "v0.1.0: all 12 chapters",
+  "publishedAt": "2026-12-08T21:42:02Z",
+  "htmlUrl": "https://github.com/iyanfdezz/drizzy-quest/releases/tag/v0.1.0",
+  "body": "The first public build. Windows, 64-bit, nothing to install: unzip and run `DrizzyQuest.exe`.\n\n### What's in it\n- All 12 chapters, from a Toronto basement in October 2008 to the Iceman era.\n- 33 outfits to unlock, 31 sneakers to collect, 97 Archive Cards with sourced real facts.\n- 20 music minigames (Studio Session, Crowd Control, Final Mix and more) plus 14 field games.\n- Keyboard and XInput controller support.\n- 3 save slots plus an autosave.\n\n### Known issues\n- Windows SmartScreen warns on first launch because the exe isn't code-signed. Click **More info**, then **Run anyway**.\n- Windows only for now.",
+  "assets": [
+    {
+      "name": "DrizzyQuest-0.1.0-windows-x64.zip",
+      "size": 53270815,
+      "sha256": "6fcf50e1ab38b6ad2c041f09bf8a6c1da913ebea56f632d5cac643e0b72904b0",
+      "url": "https://github.com/iyanfdezz/drizzy-quest/releases/download/v0.1.0/DrizzyQuest-0.1.0-windows-x64.zip"
+    }
+  ]
+}

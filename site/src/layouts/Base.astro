@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: object;
+  noindex?: boolean;
+  boot?: boolean;
+}
+const { title, description, path = '', jsonLd, noindex = false, boot = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(`${base}/${path}`, Astro.site).href;
+const ogImage = new URL(`${base}/og.png`, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#2b2d52" />
+
+    <link rel="preload" href={`${base}/fonts/six-sans.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={`${base}/favicon-32.png`} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Drizzy Quest" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Drizzy Quest title screen: a gold pixel owl and the Drizzy Quest wordmark over a night-time Toronto skyline." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Drizzy Quest title screen: a gold pixel owl and the Drizzy Quest wordmark over a night-time Toronto skyline." />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    {boot && (
+      <script is:inline>
+        // Boot screen: once per session, never with reduced motion. Decided before first paint.
+        try {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('dq-booted')) {
+            document.documentElement.classList.add('booting');
+          }
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
