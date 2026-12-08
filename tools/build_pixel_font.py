@@ -64,6 +64,22 @@ for m in re.finditer(r"char id=(\d+)\s+x=(\d+)\s+y=(\d+)\s+width=(\d+)\s+height=
     cmap[cid] = name
     glyph_order.append(name)
 
+# Arrows for the key caps (the game font has none). 5x7, drawn in the font's style, 6 px advance.
+ARROWS = {
+    0x2190: [".....", "..#..", ".#...", "#####", ".#...", "..#..", "....."],
+    0x2191: ["..#..", ".###.", "#.#.#", "..#..", "..#..", "..#..", "....."],
+    0x2192: [".....", "..#..", "...#.", "#####", "...#.", "..#..", "....."],
+    0x2193: ["..#..", "..#..", "..#..", "#.#.#", ".###.", "..#..", "....."],
+}
+for cid, rows in ARROWS.items():
+    name = f"uni{cid:04X}"
+    top = base - 2   # same top row as the capitals (yoffset 1)
+    cells = [(x, top - y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "#"]
+    glyphs[name] = outline(cells)
+    metrics[name] = (6 * PX, 0)
+    cmap[cid] = name
+    glyph_order.append(name)
+
 # Non-breaking space shares the space glyph.
 if 32 in cmap:
     cmap[0xA0] = cmap[32]

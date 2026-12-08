@@ -1,0 +1,79 @@
+---
+// Source: game/autoload/game.gd input map (see GAME_FACTS.md)
+const rows: { action: string; keys: string[][]; pad: string[][] }[] = [
+  { action: 'Move', keys: [['↑', '↓', '←', '→'], ['W', 'A', 'S', 'D']], pad: [['D-pad'], ['Left stick']] },
+  { action: 'Run (hold)', keys: [['Shift']], pad: [['B'], ['X']] },
+  { action: 'Talk, inspect, confirm', keys: [['Z'], ['Enter'], ['Space']], pad: [['A']] },
+  { action: 'Back', keys: [['X'], ['Backspace']], pad: [['B']] },
+  { action: 'Pause menu', keys: [['Esc'], ['Tab']], pad: [['Start']] },
+  { action: 'Mission tracker', keys: [['Q']], pad: [['Y']] },
+  { action: 'Rhythm lanes', keys: [['←', '↓', '↑', '→'], ['D', 'F', 'J', 'K']], pad: [['X', 'A', 'Y', 'B'], ['D-pad']] },
+];
+const KEY_NAMES: Record<string, string> = { '↑': 'Up arrow', '↓': 'Down arrow', '←': 'Left arrow', '→': 'Right arrow' };
+---
+<section aria-labelledby="controls-h">
+  <div class="panel">
+    <h2 class="tab" id="controls-h">Controls</h2>
+    <p>Keyboard or an Xbox-style (XInput) controller. You can switch between them at any time.</p>
+    <table class="controls">
+      <thead>
+        <tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.action}</th>
+            <td>
+              {r.keys.map((group, gi) => (
+                <>
+                  {gi > 0 && <span class="or">or</span>}
+                  <span class="group">{group.map((k) => <kbd class="cap">{KEY_NAMES[k] ? <><span aria-hidden="true">{k}</span><span class="sr-only">{KEY_NAMES[k]}</span></> : k}</kbd>)}</span>
+                </>
+              ))}
+            </td>
+            <td>
+              {r.pad.map((group, gi) => (
+                <>
+                  {gi > 0 && <span class="or">or</span>}
+                  <span class="group">{group.map((k) => <kbd class="cap cap--pad">{k}</kbd>)}</span>
+                </>
+              ))}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .controls { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .controls th, .controls td { text-align: left; padding: 12px 12px 12px 0; vertical-align: middle; }
+  .controls thead th { font-size: 0.9375rem; color: var(--dim); font-weight: 400; }
+  .controls tbody tr { border-top: var(--px) solid var(--bevel); }
+  .controls tbody th { font-weight: 700; }
+  .group { display: inline-flex; gap: 6px; flex-wrap: wrap; vertical-align: middle; }
+  .or { font-size: 0.875rem; color: var(--dim); margin: 0 8px; }
+
+  /* pixel key cap: cream top, darker 1-game-pixel lip at the bottom */
+  .cap {
+    display: inline-grid; place-items: center;
+    min-width: 36px; height: 36px; padding: 5px 8px 3px;
+    font: 18px/1 var(--pixel); color: var(--ink);
+    background: var(--cream);
+    box-shadow: 0 0 0 2px var(--outline), inset 0 -4px 0 #b9ad8f;
+  }
+  .cap--pad { background: var(--dim); box-shadow: 0 0 0 2px var(--outline), inset 0 -4px 0 #6f6890; }
+
+  @media (max-width: 639px) {
+    .controls thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .controls tr { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; padding: 12px 0; }
+    .controls tbody th { grid-column: 1 / -1; padding: 0; }
+    .controls td { padding: 0; display: contents; }
+    .controls td::before { font-size: 0.875rem; color: var(--dim); align-self: center; }
+    .controls td:nth-of-type(1)::before { content: 'Keys'; }
+    .controls td:nth-of-type(2)::before { content: 'Pad'; }
+    .controls td > * { grid-column: 2; }
+    .or { display: none; }
+  }
+</style>
